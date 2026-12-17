@@ -491,11 +491,11 @@
   background: #E4E7EB;
 }
 
-.kit-offer-or::after {
-  content: 'or';
+.kit-offer-or-text {
   background: #FFFFFF;
   padding: 6px 0;
   position: relative;
+  z-index: 1;
 }
 
 .kit-offers-cta {
@@ -718,6 +718,10 @@
 
   .kit-offer-or {
     justify-content: center;
+  }
+
+  .kit-offer-or-text {
+    padding: 0 12px;
   }
 
   .kit-btn {

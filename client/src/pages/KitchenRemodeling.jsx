@@ -314,7 +314,9 @@ export default function KitchenRemodeling() {
                 </span>
               </div>
 
-              <span className="kit-offer-or">or</span>
+              <span className="kit-offer-or">
+                <span className="kit-offer-or-text">or</span>
+              </span>
 
               <div className="kit-offer kit-offer-blue">
                 <span className="kit-offer-pill kit-offer-pill-blue">Bonus Offer</span>

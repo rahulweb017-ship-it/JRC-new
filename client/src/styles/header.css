@@ -185,16 +185,27 @@
   z-index: 1000;
   opacity: 0;
   visibility: hidden;
-  display: none;
+  pointer-events: none;
   transform: translateY(8px);
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+/* Invisible hover bridge across the vertical gap between nav item and dropdown */
+.dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: transparent;
 }
 
 .dropdown-menu.dropdown-menu-open,
 .nav-item:hover .dropdown-menu {
   opacity: 1;
   visibility: visible;
-  display: block;
+  pointer-events: auto;
   transform: translateY(0);
 }
 

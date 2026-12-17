@@ -83,15 +83,16 @@ export default function ContactUs() {
       </Helmet>
 
       <article className="contact-page">
-        {/* Section 1: Full-Width Google Map (Elementor 5e7800a1 / 6056b4ac) */}
+        {/* Section 1: Full-Width Google Map (Single Verified JRC Pin) */}
         <section className="contact-map-section" aria-label="Location Map">
           <iframe
             className="contact-map-iframe"
-            title="JRC Remodeling 5138 w 46th Ave"
-            aria-label="JRC Remodeling 5138 w 46th Ave"
-            src="https://maps.google.com/maps?q=JRC%20Remodeling%205138%20w%2046th%20Ave&t=m&z=10&output=embed&iwloc=near"
+            title="JRC Home Remodeling - 925 S Niagara St, Denver, CO 80224"
+            aria-label="JRC Home Remodeling - 925 S Niagara St, Denver, CO 80224"
+            src="https://maps.google.com/maps?q=JRC%20Home%20Remodeling%2C%20925%20S%20Niagara%20St%2C%20Denver%2C%20CO%2080224&t=m&z=15&output=embed"
             allowFullScreen=""
             loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
           />
         </section>
 
@@ -123,7 +124,7 @@ export default function ContactUs() {
               {/* Email Card (Elementor 8a7f581 / e96f213) */}
               <div className="contact-card-item">
                 <a
-                  href={'mailto:' + COMPANY.emailContact}
+                  href={'mailto:' + COMPANY.email}
                   className="contact-card-icon-wrap"
                   aria-label="Email JRC Home Remodeling"
                 >
@@ -133,10 +134,10 @@ export default function ContactUs() {
                 </a>
                 <div className="contact-card-content">
                   <h3 className="contact-card-title">
-                    <a href={'mailto:' + COMPANY.emailContact}>Our Email</a>
+                    <a href={'mailto:' + COMPANY.email}>Our Email</a>
                   </h3>
                   <p className="contact-card-text">
-                    <a href={'mailto:' + COMPANY.emailContact}>{COMPANY.emailContact}</a>
+                    <a href={'mailto:' + COMPANY.email}>{COMPANY.email}</a>
                   </p>
                 </div>
               </div>

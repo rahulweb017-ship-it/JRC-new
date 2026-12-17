@@ -10,12 +10,44 @@ import { NAV_LINKS } from '../../content/siteData';
 export default function DesktopNavigation() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const closeTimerRef = useRef(null);
   const location = useLocation();
+
+  const openDropdown = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setDropdownOpen(true);
+  };
+
+  const scheduleCloseDropdown = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = setTimeout(() => {
+      setDropdownOpen(false);
+      closeTimerRef.current = null;
+    }, 150);
+  };
 
   // Close dropdown on route change
   useEffect(() => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
     setDropdownOpen(false);
   }, [location.pathname]);
+
+  // Clean up timer on unmount
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   // Close on outside click
   useEffect(() => {
@@ -42,8 +74,8 @@ export default function DesktopNavigation() {
                 key={link.path}
                 ref={dropdownRef}
                 className={`nav-item has-dropdown ${dropdownOpen ? 'dropdown-active' : ''}`}
-                onMouseEnter={() => setDropdownOpen(true)}
-                onMouseLeave={() => setDropdownOpen(false)}
+                onMouseEnter={openDropdown}
+                onMouseLeave={scheduleCloseDropdown}
               >
                 <div className="nav-dropdown-trigger">
                   <NavLink
