@@ -21,18 +21,17 @@
           for (var key in attrs) link.setAttribute(key, attrs[key]);
           document.head.appendChild(link);
         };
-        var heroSizes = '(max-width: 991px) calc(100vw - 40px), 50vw';
-        addLink({ rel: 'preload', as: 'image', href: '/assets/images/hero-cream-pattern.jpg', fetchpriority: 'high' });
-        ['after', 'before'].forEach(function (side) {
-          var base = '/assets/images/hero-bathroom-' + side;
-          addLink({
-            rel: 'preload',
-            as: 'image',
-            href: base + '.webp',
-            imagesrcset: base + '-700.webp 700w, ' + base + '.webp 1000w',
-            imagesizes: heroSizes,
-            fetchpriority: 'high'
-          });
+        addLink({
+          rel: 'preload',
+          as: 'image',
+          href: '/assets/images/hero-home-remodeling-2.webp',
+          fetchpriority: 'high'
+        });
+        addLink({
+          rel: 'preload',
+          as: 'image',
+          href: '/assets/images/hero-home-remodeling-after.webp',
+          fetchpriority: 'high'
         });
         // Filled in at build time by the home-chunk-preload Vite plugin.
         var home = __HOME_PRELOAD__;

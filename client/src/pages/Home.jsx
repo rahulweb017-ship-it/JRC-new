@@ -8,10 +8,63 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 import C3DRectangularCubeSlider from '../components/about/C3DRectangularCubeSlider';
-import BeforeAfterSlider from '../components/common/BeforeAfterSlider';
 import YouTubeLite from '../components/common/YouTubeLite';
 import useParallaxImages from '../hooks/useParallaxImages';
 import '../styles/home.css';
+
+const heroServiceSlides = [
+  {
+    id: 'home-remodeling',
+    label: 'Home Remodeling',
+    title: 'Transform Your Home With Expert Remodeling Services',
+    desc: 'From kitchen upgrades to full-home renovations, we deliver high-quality craftsmanship and stress-free project management from start to finish.',
+    images: [
+      {
+        src: '/assets/images/hero-home-remodeling-2.webp',
+        alt: 'Original brick home exterior before remodeling'
+      },
+      {
+        src: '/assets/images/hero-home-remodeling-after.webp',
+        alt: 'Remodeled white painted brick home exterior with black trim and front porch'
+      }
+    ],
+    path: '/home-remodeling'
+  },
+  {
+    id: 'kitchen',
+    label: 'Kitchen',
+    title: 'Custom Kitchen Remodeling Built For Everyday Living',
+    desc: 'Upgrade your kitchen with custom cabinetry, quartz countertops, modern lighting, and functional layouts tailored to your home.',
+    images: [
+      {
+        src: '/assets/images/hero-kitchen-slide-before.webp',
+        alt: 'Kitchen wall opening and demolition in progress during remodel'
+      },
+      {
+        src: '/assets/images/hero-kitchen-slide-after.webp',
+        alt: 'Remodeled kitchen with white shaker cabinets, black hardware, and veined quartz peninsula'
+      }
+    ],
+    path: '/kitchen-remodeling'
+  },
+  {
+    id: 'bathroom',
+    label: 'Bathroom',
+    title: 'Spa-Inspired Bathroom Remodeling & Tile Craftsmanship',
+    desc: 'Walk-in glass showers, custom vanities, freestanding tubs, and waterproof tilework designed for lasting comfort.',
+    images: [
+      {
+        src: '/assets/images/hero-bathroom-slide-1.webp',
+        alt: 'Luxury walk-in marble shower and floating double vanity with backlit mirror'
+      },
+      {
+        src: '/assets/images/hero-bathroom-slide-2.webp',
+        alt: 'Clean white subway tile tub and shower surround with wood vanity'
+      }
+    ],
+    path: '/bathroom-remodeling'
+  }
+];
 
 const servicesStackList = [
   { name: 'Home Remodeling', path: '/home-remodeling' },
@@ -99,7 +152,7 @@ const featureTabServices = [
     id: "kitchen-remodel",
     title: "Kitchen Remodeling",
     desc: "At JRC Home Remodeling, we specialize in high-quality kitchen remodeling that enhances both style and functionality. Whether you're looking for custom cabinetry, luxury countertops, modern backsplashes, or a full kitchen makeover, our team delivers expert craftsmanship tailored to your vision.",
-    image: "/assets/images/kitchen-sage-luxury.webp",
+    image: "/assets/images/sec5-kitchen-tab.webp",
     path: "/kitchen-remodeling",
     highlights: [
       "Manufacturer Quality Equipment",
@@ -111,7 +164,7 @@ const featureTabServices = [
     id: "bathroom-remodel",
     title: "Bathroom Remodeling",
     desc: "Do you want to make the most out of your basement? We are precisely who you are looking for when it comes to a full-service remodeling company. We've been remodeling, replacing, fixing, and repairing basements and other stuff for eight years now, and our Foreman has been in the business for 45 years. There is no need to keep searching the web for 'Basement Contractors near me' because you have found one of the best.",
-    image: "/assets/images/project-bathroom.webp",
+    image: "/assets/images/sec5-bathroom-tab.webp",
     path: "/bathroom-remodeling",
     highlights: [
       "Manufacturer Quality Equipment",
@@ -175,6 +228,9 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState('kitchen-remodel');
   const [openSec3Accordion, setOpenSec3Accordion] = useState('mission');
   const pageRef = useRef(null);
+  const heroSwiperRef = useRef(null);
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+  const [heroHasAnimated, setHeroHasAnimated] = useState(false);
   const [playingVideo, setPlayingVideo] = useState(null);
   const videoRefs = useRef({});
   const shortsSwiperRef = useRef(null);
@@ -222,6 +278,7 @@ export default function Home() {
   useParallaxImages(pageRef);
 
   const currentTabContent = featureTabServices.find((s) => s.id === activeTab) || featureTabServices[0];
+  const currentHeroSlide = heroServiceSlides[activeHeroSlide] || heroServiceSlides[0];
 
   return (
     <>
@@ -233,49 +290,132 @@ export default function Home() {
 
       <article className="home-page-mockup" ref={pageRef}>
         {/* ==========================================
-            SECTION 1: HERO BANNER (SPLIT LAYOUT)
+            SECTION 1: FULL-WIDTH 50/50 HERO SLIDER
            ========================================== */}
         <section className="home-sec1-hero">
-          <div className="home-sec1-hero-container home-sec1-grid">
-            {/* Left Content */}
-            <div className="home-sec1-left">
-              <div className="home-pill-white">WELCOME TO JRC</div>
-              <h1 className="home-sec1-title">
-                Transform Your Home With Expert Remodeling Services
-              </h1>
-              <p className="home-sec1-desc">
-                From kitchen upgrades to full-home renovations, we deliver high-quality craftsmanship and stress-free project management from start to finish.
-              </p>
-              <div className="home-sec1-cta-group">
-                <Link to="/contact-us" className="home-btn-orange">
-                  <span>Get Free Estimate</span>
-                  <span className="home-btn-arrow">➔</span>
-                </Link>
-                <a href="tel:3034182167" className="home-btn-blue">
-                  <span>Call Now 303-418-2167</span>
-                </a>
-              </div>
-            </div>
+          <div className="home-hero-slider">
+            <Swiper
+              modules={[Navigation, Pagination, Autoplay]}
+              loop={true}
+              speed={800}
+              grabCursor={true}
+              autoplay={{
+                delay: 5200,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }}
+              onSwiper={(swiper) => {
+                heroSwiperRef.current = swiper;
+              }}
+              onSlideChange={(swiper) => {
+                setActiveHeroSlide((prev) => {
+                  if (prev !== swiper.realIndex) setHeroHasAnimated(true);
+                  return swiper.realIndex;
+                });
+              }}
+              className="home-hero-swiper"
+            >
+              {heroServiceSlides.map((slide, idx) => (
+                <SwiperSlide key={slide.id}>
+                  <div className="home-hero-slide-split">
+                    {slide.images.map((photo, photoIdx) => (
+                      <div className="home-hero-slide-half" key={`${slide.id}-${photoIdx}`}>
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          className="home-hero-slide-img"
+                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          fetchPriority={idx === 0 ? 'high' : undefined}
+                          decoding="async"
+                        />
+                        <span
+                          className={`home-hero-ba-badge ${photoIdx === 0 ? 'is-before' : 'is-after'}`}
+                        >
+                          {photoIdx === 0 ? (
+                            <>
+                              <span className="home-hero-ba-dot" aria-hidden="true" />
+                              <span>BEFORE</span>
+                            </>
+                          ) : (
+                            <>
+                              <svg
+                                className="home-hero-ba-icon"
+                                viewBox="0 0 24 24"
+                                width="13"
+                                height="13"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="3"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                              >
+                                <polyline points="20 6 9 17 4 12" />
+                              </svg>
+                              <span>AFTER</span>
+                            </>
+                          )}
+                        </span>
+                      </div>
+                    ))}
+                    <div className="home-hero-slide-scrim" aria-hidden="true" />
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
 
-            {/* Right Image Showcase - Interactive Automated Before/After Comparison Slider */}
-            <div className="home-sec1-right">
-              <BeforeAfterSlider
-                beforeImage="/assets/images/hero-bathroom-before.webp"
-                afterImage="/assets/images/hero-bathroom-after.webp"
-                beforeSrcSet="/assets/images/hero-bathroom-before-700.webp 700w, /assets/images/hero-bathroom-before.webp 1000w"
-                afterSrcSet="/assets/images/hero-bathroom-after-700.webp 700w, /assets/images/hero-bathroom-after.webp 1000w"
-                sizes="(max-width: 991px) calc(100vw - 40px), 50vw"
-                beforeAlt="Before Bathroom Renovation"
-                afterAlt="After Bathroom Renovation"
-                beforeLabel="BEFORE"
-                afterLabel="AFTER"
-                height="100%"
-                borderRadius="0px"
-                autoAnimate={true}
-                animationDuration={6}
-                priority
-                className="home-hero-slider"
-              />
+            {/* Bottom Overlay: Left-Bottom Content + Two Buttons, Right-Bottom Prev/Next Arrows */}
+            <div className="home-hero-overlay">
+              <div className="home-hero-fluid-container home-hero-overlay-inner">
+                <div className="home-hero-left-content">
+                  <div
+                    className={heroHasAnimated ? 'home-hero-text-anim' : undefined}
+                    key={heroHasAnimated ? currentHeroSlide.id : 'initial'}
+                  >
+                    <div className="home-hero-pill">
+                      <span>WELCOME TO JRC</span>
+                      <span className="home-hero-pill-sep" aria-hidden="true">&bull;</span>
+                      <span>{currentHeroSlide.label}</span>
+                    </div>
+                    <h1 className="home-hero-overlay-title">{currentHeroSlide.title}</h1>
+                    <p className="home-hero-overlay-desc">{currentHeroSlide.desc}</p>
+                  </div>
+                  <div className="home-sec1-cta-group">
+                    <Link to="/contact-us" className="home-btn-orange">
+                      <span>Get Free Estimate</span>
+                      <span className="home-btn-arrow">➔</span>
+                    </Link>
+                    <a href="tel:3034182167" className="home-btn-blue">
+                      <span>Call Now 303-418-2167</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div className="home-hero-right-controls">
+                  <div className="home-hero-nav">
+                    <button
+                      type="button"
+                      className="home-hero-arrow-btn"
+                      onClick={() => heroSwiperRef.current?.slidePrev()}
+                      aria-label="Previous service slide"
+                    >
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      className="home-hero-arrow-btn"
+                      onClick={() => heroSwiperRef.current?.slideNext()}
+                      aria-label="Next service slide"
+                    >
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -407,8 +547,8 @@ export default function Home() {
             <div className="home-sec3-col2">
               <div className="home-sec3-img-card">
                 <img loading="lazy" decoding="async"
-                  src="/assets/images/sec3-navy-kitchen.webp"
-                  alt="Welcome To JRC Home Remodeling"
+                  src="/assets/images/sec3-welcome-center.webp"
+                  alt="Remodeled master bathroom with arched backlit mirrors, marble vanity, and walk-in shower"
                   className="home-sec3-img"
                   data-parallax
                 />
